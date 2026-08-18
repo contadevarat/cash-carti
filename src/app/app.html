@@ -1,0 +1,27 @@
+@if (username()) {
+  <p>Hi {{ username() }}</p>
+} @else {
+  <p>No token found</p>
+}
+
+@if (isAdmin()) {
+  <div>
+    <input type="text" [(ngModel)]="newMessage" placeholder="Message" />
+    <button (click)="submitMessage()">Submit</button>
+  </div>
+}
+
+@if (username()) {
+  <table>
+    <thead>
+      <tr><th>Message</th></tr>
+    </thead>
+    <tbody>
+      @for (message of messages(); track $index) {
+        <tr><td>{{ message }}</td></tr>
+      }
+    </tbody>
+  </table>
+}
+
+
